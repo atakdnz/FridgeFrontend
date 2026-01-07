@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>YOLO Model Tester</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+  <script id="model-data" type="application/json">{{ models | tojson }}</script>
+  <script defer src="{{ url_for('static', filename='js/main.js') }}"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <h1>YOLO Playground</h1>
+      <p class="subtitle">Drop or paste an image or video, pick a model, adjust confidence. Works with detection, segmentation, and RT-DETR (via Ultralytics).</p>
+    </div>
+    <div class="pill">Flask UI</div>
+  </header>
+
+  <section class="controls">
+    <div class="control">
+      <label for="modelSelect">Model</label>
+      <select id="modelSelect"></select>
+      <div class="hint">Place your .pt/.onnx files in the <code>models/</code> folder.</div>
+    </div>
+    <div class="control">
+      <label for="confSlider">Confidence: <span id="confValue">0.25</span></label>
+      <div class="slider-row">
+        <input type="range" id="confSlider" min="0" max="1" step="0.01" value="0.25">
+        <button id="applyConf" class="ghost" hidden>Apply</button>
+      </div>
+    </div>
+    <div class="control">
+      <button id="chooseFile">Choose File</button>
+      <input type="file" id="fileInput" accept="image/*,video/*" hidden>
+      <div class="hint">Supports images (JPEG, PNG, WEBP) and videos (MP4, AVI, MOV).</div>
+    </div>
+  </section>
+
+  <section id="dropZone" class="dropzone" aria-label="Drop file here">
+    <div class="drop-inner">
+      <p class="eyebrow">Upload</p>
+      <h2>Drag & drop or paste an image or video</h2>
+      <p class="muted">JPEG / PNG / WEBP / MP4 / AVI / MOV supported. Videos are processed frame-by-frame.</p>
+    </div>
+  </section>
+
+  <section class="panels">
+    <div class="panel">
+      <div class="panel-head">
+        <div>
+          <p class="eyebrow">Before</p>
+          <h3>Original</h3>
+        </div>
+        <span class="badge ghost" id="uploadBadge">No file yet</span>
+      </div>
+      <div class="image-frame" id="originalFrame">
+        <img id="originalImage" alt="Original preview">
+        <video id="originalVideo" controls muted hidden></video>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-head">
+        <div>
+          <p class="eyebrow">After</p>
+          <h3>Detections</h3>
+        </div>
+        <span class="badge" id="resultBadge">Waiting</span>
+      </div>
+      <div class="image-frame" id="resultFrame">
+        <img id="annotatedImage" alt="Annotated result">
+        <video id="annotatedVideo" controls muted hidden></video>
+        <div id="loading" class="loading hidden">Running inference…</div>
+        <div id="progressContainer" class="progress-container hidden">
+          <div class="progress-text">Processing video...</div>
+          <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="details">
+    <div>
+      <h4>Detections</h4>
+      <ul id="detectionsList"></ul>
+    </div>
+    <div>
+      <h4>Object Counts</h4>
+      <ul id="countsList"></ul>
+    </div>
+    <div id="videoStats" class="video-stats hidden">
+      <h4>Video Statistics</h4>
+      <ul id="videoStatsList"></ul>
+    </div>
+    <div class="callout full-span" id="statusBox">Drop a file to start.</div>
+  </section>
+</body>
+</html>
+
