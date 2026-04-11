@@ -93,17 +93,26 @@
   </section>
 
   <section class="details">
-    <div>
-      <h4 data-i18n="detections">Detections</h4>
-      <ul id="detectionsList"></ul>
+    <div class="collapsible">
+      <div class="collapsible-header" id="detectionsToggle">
+        <h4 data-i18n="detections">Detections</h4>
+        <span class="toggle-icon">▼</span>
+      </div>
+      <ul id="detectionsList" class="collapsible-content"></ul>
     </div>
-    <div>
-      <h4 data-i18n="objectCounts">Object Counts</h4>
-      <ul id="countsList"></ul>
+    <div class="collapsible">
+      <div class="collapsible-header" id="countsToggle">
+        <h4 data-i18n="objectCounts">Object Counts</h4>
+        <span class="toggle-icon">▼</span>
+      </div>
+      <ul id="countsList" class="collapsible-content"></ul>
     </div>
-    <div id="videoStats" class="video-stats hidden">
-      <h4 data-i18n="videoStats">Video Statistics</h4>
-      <ul id="videoStatsList"></ul>
+    <div id="videoStats" class="video-stats collapsible hidden">
+      <div class="collapsible-header" id="statsToggle">
+        <h4 data-i18n="videoStats">Video Statistics</h4>
+        <span class="toggle-icon">▼</span>
+      </div>
+      <ul id="videoStatsList" class="collapsible-content"></ul>
     </div>
     <div class="callout full-span" id="statusBox" data-i18n="dropToStart">Drop a file to start.</div>
   </section>
